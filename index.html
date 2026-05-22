@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Resistor 4 Gelang</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 100%; }
+        h2 { margin-top: 0; color: #333; }
+        .resistor-graphic { display: flex; justify-content: center; align-items: center; background: #e0d6b8; height: 60px; width: 200px; margin: 20px auto; border-radius: 30px; position: relative; overflow: hidden; border: 2px solid #b8a680;}
+        .band { height: 100%; width: 20px; margin: 0 10px; }
+        select { width: 100%; padding: 10px; margin: 10px 0; border-radius: 6px; border: 1px solid #ccc; font-size: 16px; }
+        .result { margin-top: 20px; font-size: 24px; font-weight: bold; color: #2c3e50; background: #ecf0f1; padding: 15px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Alat Ukur Resistor (4 Gelang)</h2>
+    
+    <div class="resistor-graphic">
+        <div class="band" id="v-band1" style="background: brown;"></div>
+        <div class="band" id="v-band2" style="background: black;"></div>
+        <div class="band" id="v-multiplier" style="background: red;"></div>
+        <div class="band" id="v-tolerance" style="background: gold; margin-left: 30px;"></div>
+    </div>
+
+    <select id="band1" onchange="calculate()">
+        <option value="1" style="background: brown; color: white;" selected>Cokelat (1)</option>
+        <option value="2" style="background: red; color: white;">Merah (2)</option>
+        <option value="3" style="background: orange; color: white;">Oranye (3)</option>
+        <option value="4" style="background: yellow; color: black;">Kuning (4)</option>
+        <option value="5" style="background: green; color: white;">Hijau (5)</option>
+        <option value="6" style="background: blue; color: white;">Biru (6)</option>
+        <option value="7" style="background: violet; color: white;">Ungu (7)</option>
+        <option value="8" style="background: gray; color: white;">Abu-abu (8)</option>
+        <option value="9" style="background: white; color: black;">Putih (9)</option>
+    </select>
+
+    <select id="band2" onchange="calculate()">
+        <option value="0" style="background: black; color: white;" selected>Hitam (0)</option>
+        <option value="1" style="background: brown; color: white;">Cokelat (1)</option>
+        <option value="2" style="background: red; color: white;">Merah (2)</option>
+        <option value="3" style="background: orange; color: white;">Oranye (3)</option>
+        <option value="4" style="background: yellow; color: black;">Kuning (4)</option>
+        <option value="5" style="background: green; color: white;">Hijau (5)</option>
+        <option value="6" style="background: blue; color: white;">Biru (6)</option>
+        <option value="7" style="background: violet; color: white;">Ungu (7)</option>
+        <option value="8" style="background: gray; color: white;">Abu-abu (8)</option>
+        <option value="9" style="background: white; color: black;">Putih (9)</option>
+    </select>
+
+    <select id="multiplier" onchange="calculate()">
+        <option value="1" style="background: black; color: white;">Hitam (x1)</option>
+        <option value="10" style="background: brown; color: white;">Cokelat (x10)</option>
+        <option value="100" style="background: red; color: white;" selected>Merah (x100)</option>
+        <option value="1000" style="background: orange; color: white;">Oranye (x1K)</option>
+        <option value="10000" style="background: yellow; color: black;">Kuning (x10K)</option>
+        <option value="100000" style="background: green; color: white;">Hijau (x100K)</option>
+        <option value="1000000" style="background: blue; color: white;">Biru (x1M)</option>
+        <option value="0.1" style="background: gold; color: black;">Emas (x0.1)</option>
+        <option value="0.01" style="background: silver; color: black;">Perak (x0.01)</option>
+    </select>
+
+    <select id="tolerance" onchange="calculate()">
+        <option value="1" style="background: brown; color: white;">Cokelat (±1%)</option>
+        <option value="2" style="background: red; color: white;">Merah (±2%)</option>
+        <option value="5" style="background: gold; color: black;" selected>Emas (±5%)</option>
+        <option value="10" style="background: silver; color: black;">Perak (±10%)</option>
+    </select>
+
+    <div class="result" id="resultText">1.000 Ω ±5%</div>
+</div>
+
+<script>
+    function getColor(selectId) {
+        let select = document.getElementById(selectId);
+        return select.options[select.selectedIndex].style.backgroundColor;
+    }
+
+    function formatResistance(value) {
+        if (value >= 1000000) return (value / 1000000) + ' MΩ';
+        if (value >= 1000) return (value / 1000) + ' kΩ';
+        return value + ' Ω';
+    }
+
+    function calculate() {
+        let b1 = document.getElementById('band1').value;
+        let b2 = document.getElementById('band2').value;
+        let mul = document.getElementById('multiplier').value;
+        let tol = document.getElementById('tolerance').value;
+
+        // Update Visual Resistor
+        document.getElementById('v-band1').style.background = getColor('band1');
+        document.getElementById('v-band2').style.background = getColor('band2');
+        document.getElementById('v-multiplier').style.background = getColor('multiplier');
+        document.getElementById('v-tolerance').style.background = getColor('tolerance');
+
+        // Kalkulasi
+        let baseValue = parseFloat(b1 + b2);
+        let resistance = baseValue * parseFloat(mul);
+        
+        document.getElementById('resultText').innerText = formatResistance(resistance) + ' ±' + tol + '%';
+    }
+    
+    // Inisialisasi awal
+    calculate();
+</script>
+
+</body>
+</html>
